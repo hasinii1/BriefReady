@@ -1,4 +1,4 @@
-import { GoogleGenAI } from '@google/genai';
+﻿import { GoogleGenAI } from '@google/genai';
 import { z } from 'zod';
 import { sanitizeErrorMessage } from '@/lib/security/sanitize';
 
@@ -25,7 +25,7 @@ export function isGeminiConfigured(): boolean {
 }
 
 export function getGeminiModelName(): string {
-  return process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash';
+  return process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite';
 }
 
 export function getGeminiTimeoutMs(): number {
@@ -125,3 +125,4 @@ export async function generateStructuredWithGemini<T>(params: {
     if (timer) clearTimeout(timer);
   }
 }
+

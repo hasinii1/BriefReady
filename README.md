@@ -236,3 +236,4 @@ Run via `tests/evaluation.test.ts`:
 6. Test the deployed application using both live AI analysis and fallback/demo modes.
 
 **Security:** Never expose `GEMINI_API_KEY` in client-side code or commit it to GitHub.
+
