@@ -1,4 +1,4 @@
-# BriefReady
+﻿# BriefReady
 
 **From a vague client message to a brief you can trust.**
 
@@ -16,15 +16,15 @@ Freelancers, agencies, designers, and software teams frequently start projects f
 
 > *"Build a modern website quickly."*
 
-Without structured verification, teams silently assume page counts, features, timelines, and hosting—leading to scope creep, inaccurate estimates, unpaid revisions, and disputes.
+Without structured verification, teams silently assume page counts, features, timelines, and hostingâ€”leading to scope creep, inaccurate estimates, unpaid revisions, and disputes.
 
 ## 2. Solution Overview
 
 BriefReady inspects raw client requests across **12 fixed project dimensions** and enforces a strict boundary between verified client words and unverified assumptions:
 
-- **CONFIRMED** — Explicitly stated by the client with an exact character-verified quote (`required`, `explicitly_excluded`, or `existing_responsibility`).
-- **UNCLEAR** — Mentioned using vague, subjective, hedged, or conflicting phrasing (e.g., `"modern"`, `"quickly"`, `"around $1,500"`, `"maybe five pages"`).
-- **MISSING** — Never mentioned in the request at all.
+- **CONFIRMED** â€” Explicitly stated by the client with an exact character-verified quote (`required`, `explicitly_excluded`, or `existing_responsibility`).
+- **UNCLEAR** â€” Mentioned using vague, subjective, hedged, or conflicting phrasing (e.g., `"modern"`, `"quickly"`, `"around $1,500"`, `"maybe five pages"`).
+- **MISSING** â€” Never mentioned in the request at all.
 
 An unverifiable claim **cannot** become a confirmed requirement.
 
@@ -40,7 +40,7 @@ An unverifiable claim **cannot** become a confirmed requirement.
 - **Negation & Scope Exclusion Detection:** Separates `"We do not need online payment"` (`explicitly_excluded`) and `"Hosting is already handled by us"` (`existing_responsibility`) from missing gaps.
 - **Conflict & Contradiction Detection:** Flags dual deadlines, conflicting budgets, `"ASAP"` vs `"no hurry"`, and `"simple"` vs `"25 advanced modules"`, demoting conflicted claims until clarified.
 - **Three Linked Result Panels:** Original Request Evidence Explorer (Panel A), Requirement Review with `"Why this status?"` audit modal and Client Reply Loop (Panel B), and Editable Output Tabs (Panel C).
-- **Judge Demonstration Mode (A–H) & Deterministic Fallback:** Works reliably offline or under API quota exhaustion without pretending fallback mode is live AI.
+- **Judge Demonstration Mode (Aâ€“H) & Deterministic Fallback:** Works reliably offline or under API quota exhaustion without pretending fallback mode is live AI.
 - **Markdown & PDF Export + Local Browser Drafts:** Export print-friendly PDFs (`jsPDF`) or Markdown; drafts persist strictly in browser `localStorage`.
 
 ---
@@ -105,7 +105,7 @@ flowchart TD
 
 | Layer | Actor | Responsibility |
 | :--- | :--- | :--- |
-| Input boundary & sanitization | **Code** | Length bounds (5–12,000 chars), rate limiting, prompt-injection pattern detection |
+| Input boundary & sanitization | **Code** | Length bounds (5â€“12,000 chars), rate limiting, prompt-injection pattern detection |
 | Candidate extraction | **AI (Gemini)** | Proposes structured requirement candidates, labels, and quotes |
 | Schema enforcement | **Code (Zod)** | Validates strict response shapes (`RawAIExtractionResponseSchema`) |
 | Run consistency voting | **Code** | Demotes confirmed candidates when runs disagree on value or evidence |
@@ -163,23 +163,26 @@ Returns non-sensitive server capability status (`status`, `geminiConfigured`, `m
 # 1. Install dependencies
 npm install
 
-# 2. Configure environment variables
-cp .env.example .env.local
-# Add your server-side GEMINI_API_KEY to .env.local (optional: works in fallback & cached demo mode without a key)
+# 2. Create a file named .env.local in the project root.
+# Add your own Google Gemini API key:
+GEMINI_API_KEY=your_actual_api_key
+GEMINI_MODEL=your_configured_model
 
 # 3. Run development server
 npm run dev
 ```
 
-### Environment Variables (`.env.example`)
-- `GEMINI_API_KEY` — Server-side Google AI Studio API key (optional; deterministic fallback + cached demo mode work without it).
-- `GEMINI_MODEL` — Flash-class Gemini model (default: `gemini-2.5-flash`).
-- `BRIEFREADY_CONSISTENCY_RUNS` — `1` to `3` (default: `3`).
-- `BRIEFREADY_GEMINI_TIMEOUT_MS` — Per-call timeout in ms (default: `20000`).
+### Environment Variables
+
+- `GEMINI_API_KEY` — Server-side Google AI Studio API key (optional; fallback and cached demo modes work without it).
+- `GEMINI_MODEL` — Gemini model used by the application.
+- `BRIEFREADY_CONSISTENCY_RUNS` — Number of consistency runs (1–3; default: 3).
+- `BRIEFREADY_GEMINI_TIMEOUT_MS` — Per-call timeout in milliseconds (default: 20000).
 - `NEXT_PUBLIC_GITHUB_URL` — Optional repository link for the footer.
 
----
+**Security:** Environment files containing credentials are excluded from version control. Never commit API keys or secrets.
 
+---
 ## 10. Testing & Published Evaluation Results
 
 ```bash
@@ -222,7 +225,14 @@ Run via `tests/evaluation.test.ts`:
 
 ## 12. Deployment (Vercel)
 
-1. Push this repository to GitHub/GitLab/Bitbucket.
-2. Import the project into [Vercel](https://vercel.com).
-3. Add `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-2.5-flash`, and `BRIEFREADY_CONSISTENCY_RUNS=3` in Vercel **Project Settings → Environment Variables**.
-4. Deploy with `next build` (`vercel.json` sets a 30s function timeout for `/api/review`).
+1. Push the project repository to GitHub.
+2. Import the repository into [Vercel](https://vercel.com).
+3. Open **Project Settings → Environment Variables**.
+4. Add the following variables:
+   - `GEMINI_API_KEY` — Your Google AI Studio API key.
+   - `GEMINI_MODEL` — The model configured in the application.
+   - `BRIEFREADY_CONSISTENCY_RUNS` — `3`.
+5. Deploy the application.
+6. Test the deployed application using both live AI analysis and fallback/demo modes.
+
+**Security:** Never expose `GEMINI_API_KEY` in client-side code or commit it to GitHub.
