@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --br-navy: #0B1733;
+  --br-teal: #0D9488;
+  --br-teal-bright: #14B8A6;
+  --br-yellow: #FBBF24;
+  --br-bg: #F7F9FC;
+  --br-surface: #FFFFFF;
+  --br-text: #14213D;
+  --br-muted: #64748B;
+  --br-border: #E2E8F0;
+  --br-confirmed: #138A62;
+  --br-confirmed-bg: #ECFDF5;
+  --br-confirmed-border: #A7F3D0;
+  --br-unclear: #D97706;
+  --br-unclear-bg: #FFFBEB;
+  --br-unclear-border: #FDE68A;
+  --br-missing: #DC3545;
+  --br-missing-bg: #FEF2F2;
+  --br-missing-border: #FECACA;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: var(--br-text);
+    background-color: var(--br-bg);
+  }
+
+  body {
+    font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--br-bg);
+    color: var(--br-text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--br-teal);
+    outline-offset: 2px;
+  }
+}
+
+/* Evidence Explorer highlight styles - never rely on color alone */
+.evidence-confirmed {
+  background-color: #D1FAE5;
+  border-bottom: 2px solid #138A62;
+  color: #064E3B;
+  border-radius: 3px;
+  padding: 1px 3px;
+}
+
+.evidence-unclear {
+  background-color: #FEF3C7;
+  border-bottom: 2px dashed #D97706;
+  color: #78350F;
+  border-radius: 3px;
+  padding: 1px 3px;
+}
+
+.evidence-conflict {
+  background-color: #FEE2E2;
+  border-bottom: 2px dotted #DC3545;
+  color: #7F1D1D;
+  border-radius: 3px;
+  padding: 1px 3px;
+}
+
+.evidence-active-ring {
+  box-shadow: 0 0 0 2px #0B1733;
+}
